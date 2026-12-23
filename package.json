@@ -7,12 +7,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ai-workspace-lab/dsh-subagent-antigravity.git"
+    "url": "git+https://github.com/shipyard-products/dsh-subagent-antigravity.git"
   },
   "bugs": {
-    "url": "https://github.com/ai-workspace-lab/dsh-subagent-antigravity/issues"
+    "url": "https://github.com/shipyard-products/dsh-subagent-antigravity/issues"
   },
-  "homepage": "https://github.com/ai-workspace-lab/dsh-subagent-antigravity#readme",
+  "homepage": "https://github.com/shipyard-products/dsh-subagent-antigravity",
   "type": "module",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
