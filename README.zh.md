@@ -8,7 +8,9 @@ Runs one-shot Google Antigravity CLI tasks as a DSH subagent with controlled per
 
 ## 插件展示
 
-**NEED_SCREENSHOT** — 请按[截图拍摄清单](./docs/screenshots/README.md)补充真实界面截图。现有图片未完成隐私与格式审核，暂不展示。
+![Antigravity 子代理与调用工具](./docs/screenshots/overview.png)
+
+XWorkmate.app 内置运行时 · Desktop · 隔离演示环境
 
 ## 插件特性
 

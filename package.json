@@ -1,7 +1,7 @@
 {
   "name": "@ai-workspace-lab/dsh-subagent-antigravity",
   "description": "One-shot Google Antigravity subagent provider over the official Antigravity CLI (agy) headless mode",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publishConfig": {
     "access": "public"
   },
@@ -38,8 +38,8 @@
     "src",
     "LICENSE-MITNC-1.0",
     "NOTICE",
-    "docs/screenshots/README.md",
-    "docs/dshmarket-entry.json"
+    "docs/dshmarket-entry.json",
+    "docs/screenshots/overview.png"
   ],
   "license": "Apache-2.0 AND LicenseRef-MITNC-1.0",
   "keywords": [

@@ -8,7 +8,9 @@ Runs one-shot Google Antigravity CLI tasks as a DSH subagent with controlled per
 
 ## Showcase
 
-**NEED_SCREENSHOT** — see [the capture checklist](./docs/screenshots/README.md). Do not publish existing screenshots until they are reviewed for privacy and format.
+![Antigravity subagent and invocation tool](./docs/screenshots/overview.png)
+
+XWorkmate.app runtime · Desktop · isolated demo profile
 
 ## Features
 

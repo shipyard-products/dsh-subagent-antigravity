@@ -11,5 +11,7 @@
     "Zero-Plaintext-Secrets"
   ],
   "homepage": "https://xworktech.com/products/xworkmate/",
-  "screenshots": []
+  "screenshots": [
+    "https://raw.githubusercontent.com/shipyard-products/dsh-subagent-antigravity/main/docs/screenshots/overview.png"
+  ]
 }
