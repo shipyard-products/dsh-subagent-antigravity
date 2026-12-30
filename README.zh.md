@@ -1,39 +1,61 @@
 # @ai-workspace-lab/dsh-subagent-antigravity
 
-[English](README.md) | 中文
+[English](./README.md) | [简体中文](./README.zh.md)
 
-面向 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) 的一次性 Google Antigravity 子智能体提供者插件，参考 `@deepseek-ai/dsh-subagent-claude-code` 实现。
+Runs one-shot Google Antigravity CLI tasks as a DSH subagent with controlled permissions and credential-scrubbed subprocesses.
 
-## 简介
+![XWorkmate v1.2.7](https://img.shields.io/badge/XWorkmate-v1.2.7-1455aa) ![DSH 0.4.0-rc.1](https://img.shields.io/badge/DSH-0.4.0--rc.1-1455aa) ![Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-087554) ![MITNC-1.0](https://img.shields.io/badge/Addendum-MITNC--1.0-875312) ![No-Anthropic](https://img.shields.io/badge/No--Anthropic-087554) ![Desktop / Cloud-Web](https://img.shields.io/badge/Desktop-Cloud--Web-485569)
 
-当需要把子任务委派给独立、无交互的 Google Antigravity CLI (`agy`) 在父会话工作区中执行时，启用本插件包。每次运行接收一个自包含的文本任务，通过 DSH 共享的 `subprocess` 服务启动 `agy -p <prompt> --output-format stream-json`，并将最终回答或安全诊断信息返回给父会话。
+## 插件展示
 
-## 安装
+![Antigravity 子代理与调用工具](./docs/screenshots/overview.png)
+
+XWorkmate.app 内置运行时 · Desktop · 隔离演示环境
+
+## 插件特性
+
+- Uses the installed Google Antigravity CLI (`agy`) and its host-managed authentication.
+- Configurable permission mode, sandboxing, model, and subprocess lifecycle.
+- Child environment is scrubbed before configured values are applied; keep credentials in the host credential store or environment.
+
+## 安装与启用
 
 ```sh
 dsh plugin add @ai-workspace-lab/dsh-subagent-antigravity
-# 或从 GitHub 安装
-dsh plugin add github:ai-workspace-lab/dsh-subagent-antigravity
 ```
 
-前置要求：宿主机需已安装并完成 `agy` 登录认证，或在插件配置中通过 `command` / `env`（如 `GEMINI_API_KEY`）指定。
+在 DSH Market（`dshmarket`）搜索 `@ai-workspace-lab/dsh-subagent-antigravity`，核对发布者与兼容性后选择安装，并在当前 profile 中启用。
 
-## 配置项
+最小 `cordis.patch.yml` 示例：
 
-| 字段 | 默认值 | 说明 |
-|---|---|---|
-| `providerName` | `antigravity` | 注册到 `ctx.subagents` 的提供者名称 |
-| `command` | `agy` | Antigravity CLI 可执行文件名或绝对路径 |
-| `model` | 沿用 `agy` 原生配置 | 可选模型标识，通过 `--model` 传入 |
-| `env` | `{}` | 叠加在脱敏父环境变量之上的显式环境变量 |
-| `permissionMode` | `auto` | 可选 `auto`、`accept-edits`、`plan`、`bypassPermissions`（对应 `--dangerously-skip-permissions`） |
-| `sandbox` | `false` | 是否传入 `--sandbox` 启用系统级终端沙箱 |
-| `extraArgs` | `[]` | 追加在标准参数后的额外 CLI 参数 |
-| `disposeGraceMs` | `3000` | 子进程终止分级的宽限时间（毫秒） |
-
-## 开发与校验
-
-```sh
-npm install
-npm run check
+```yaml
+- insert:
+    - id: subagent-antigravity
+      name: "@ai-workspace-lab/dsh-subagent-antigravity"
+    - id: tool-subagent-antigravity
+      name: "@deepseek-ai/dsh-tool-subagent"
+      config:
+        provider: antigravity
+        toolName: subagent_antigravity
+        maxDepth: provider-managed
 ```
+
+凭据请保存在 DSH 凭据服务或主机环境中，不要提交秘密值。
+
+## 兼容性
+
+| 组件 | 支持范围 |
+| --- | --- |
+| DSH | 0.4.0-rc.1 |
+| XWorkmate | v1.2.7 |
+| Node.js | ≥22 |
+| Desktop | 本地 DSH 主机已安装并完成认证的 `agy`。 |
+| Cloud-Web | 需 DSH 主机安装并完成 `agy` 认证；Cloud-Web 实机验证待完成。 |
+
+## 协议与合规
+
+本包原创内容采用 Apache-2.0，并附加 `LicenseRef-MITNC-1.0` 条款。附加条款为 source-available，限制涉及 Claude 的用途，不属于 OSI 认可的开源协议。第三方内容继续适用各自许可并保留原声明。本项目不依赖 Anthropic SDK 或 Anthropic 模型。
+
+## 关于 XWorkmate
+
+[XWorkmate](https://xworktech.com/products/xworkmate/) 是 DeepSeek Harness 发行版。本插件面向 **XWorkmate v1.2.7 · DSH 0.4.0-rc.1 · Apache-2.0 + MITNC-1.0 · No-Anthropic · Desktop / Cloud-Web**。

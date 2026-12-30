@@ -9,8 +9,7 @@
 import { randomUUID } from 'node:crypto'
 import { StringDecoder } from 'node:string_decoder'
 import type { ContentBlock } from '@deepseek-ai/dsh-llm'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { SessionId } from '@deepseek-ai/dsh-session'
+import { SessionId } from '@deepseek-ai/dsh-session'
 import {
   settleRunResult,
   subprocessRunHandle,
@@ -504,7 +503,7 @@ export async function startAntigravityRun(
   })
 
   return subprocessRunHandle({
-    id: brandString<SessionId>(randomUUID()),
+    id: SessionId(randomUUID()),
     result,
     signal: request.signal,
     onAbort,
