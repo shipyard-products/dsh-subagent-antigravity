@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Antigravity 子智能体",
-    "description": "使用 Google Antigravity CLI (agy) 原生认证和设置委派单个任务。"
+    "description": "将单个任务交给 Antigravity 命令行工具（agy），沿用它的登录状态和模型设置。"
   }
 }
