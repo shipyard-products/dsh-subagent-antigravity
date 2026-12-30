@@ -42,7 +42,13 @@ dsh plugin add @ai-workspace-lab/dsh-subagent-antigravity
 
 ## 兼容性
 
-DSH 0.4.0-rc.1 · XWorkmate v1.2.7 · Node.js >=22 · Desktop and Cloud-Web (subject to host CLI availability).
+| 组件 | 支持范围 |
+| --- | --- |
+| DSH | 0.4.0-rc.1 |
+| XWorkmate | v1.2.7 |
+| Node.js | ≥22 |
+| Desktop | 本地 DSH 主机已安装并完成认证的 `agy`。 |
+| Cloud-Web | 需 DSH 主机安装并完成 `agy` 认证；Cloud-Web 实机验证待完成。 |
 
 ## 协议与合规
 
@@ -50,4 +56,4 @@ DSH 0.4.0-rc.1 · XWorkmate v1.2.7 · Node.js >=22 · Desktop and Cloud-Web (sub
 
 ## 关于 XWorkmate
 
-XWorkmate 是 DeepSeek Harness 发行版。本仓库说明一个社区插件及其兼容性；产品信息可访问 [xworktech.com/products/xworkmate](https://xworktech.com/products/xworkmate/)。
+[XWorkmate](https://xworktech.com/products/xworkmate/) 是 DeepSeek Harness 发行版。本插件面向 **XWorkmate v1.2.7 · DSH 0.4.0-rc.1 · Apache-2.0 + MITNC-1.0 · No-Anthropic · Desktop / Cloud-Web**。
