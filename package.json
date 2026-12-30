@@ -35,23 +35,29 @@
     "README.md",
     "README.zh.md",
     "LICENSE",
-    "src"
+    "src",
+    "LICENSE-MITNC-1.0",
+    "NOTICE",
+    "docs/screenshots/README.md",
+    "docs/dshmarket-entry.json"
   ],
-  "license": "MIT",
+  "license": "Apache-2.0 AND LicenseRef-MITNC-1.0",
   "keywords": [
     "dsh",
     "dsh-plugin",
     "deepseek-harness",
     "antigravity",
     "agy",
-    "subagent"
+    "subagent",
+    "xworkmate",
+    "dshmarket"
   ],
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
     },
     "compatibility": {
-      "dsh": ">=0.2.0-rc.2 <0.5.0-0",
+      "dsh": ">=0.3.0-rc.1 <0.5.0-0",
       "dshReleases": {
         "0.4.0-rc.1": "compatible"
       }
@@ -59,7 +65,7 @@
   },
   "engines": {
     "node": ">=22",
-    "dsh": ">=0.2.0-rc.2 <0.5.0-0"
+    "dsh": ">=0.3.0-rc.1 <0.5.0-0"
   },
   "scripts": {
     "build": "tsdown",
@@ -69,17 +75,17 @@
     "check": "npm run typecheck && npm test && npm run build"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": ">=4.0.4 <5.0.0",
+    "@deepseek-ai/cordis": "^4.3.0",
     "@deepseek-ai/dsh-llm": ">=0.2.0-rc.2 <0.5.0-0",
     "@deepseek-ai/dsh-session": ">=0.2.0-rc.2 <0.5.0-0",
     "@deepseek-ai/dsh-subagent": ">=0.2.0-rc.2 <0.5.0-0",
     "@deepseek-ai/dsh-subprocess": ">=0.2.0-rc.2 <0.5.0-0",
-    "@deepseek-ai/dsh-timeout": ">=0.2.0-rc.2 <0.5.0-0"
+    "@deepseek-ai/dsh-timeout": ">=0.2.0-rc.2 <0.5.0-0",
+    "@deepseek-ai/schemastery": "^3.21.0"
   },
   "dependencies": {
     "@deepseek-ai/dsh-brand": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-tool-subagent": "0.2.2-rc.5",
-    "@deepseek-ai/schemastery": "~3.19.0"
+    "@deepseek-ai/dsh-tool-subagent": "0.2.2-rc.5"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "^4.3.0",
@@ -93,7 +99,8 @@
     "tsdown": "^0.12.0",
     "tsx": "^4.19.0",
     "typescript": "^5.7.0",
-    "@deepseek-ai/dsh-system-prompt": "0.4.0-rc.1"
+    "@deepseek-ai/dsh-system-prompt": "0.4.0-rc.1",
+    "@deepseek-ai/schemastery": "^3.21.0"
   },
   "icon": "./icon.svg"
 }

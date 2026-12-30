@@ -1,60 +1,53 @@
 # @ai-workspace-lab/dsh-subagent-antigravity
 
-English | [中文](README.zh.md)
+[English](./README.md) | [简体中文](./README.zh.md)
 
-One-shot Google Antigravity subagent provider for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`), modeled after `@deepseek-ai/dsh-subagent-claude-code`.
+Runs one-shot Google Antigravity CLI tasks as a DSH subagent with controlled permissions and credential-scrubbed subprocesses.
 
-## Summary
+![XWorkmate v1.2.7](https://img.shields.io/badge/XWorkmate-v1.2.7-1455aa) ![DSH 0.4.0-rc.1](https://img.shields.io/badge/DSH-0.4.0--rc.1-1455aa) ![Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-087554) ![MITNC-1.0](https://img.shields.io/badge/Addendum-MITNC--1.0-875312) ![No-Anthropic](https://img.shields.io/badge/No--Anthropic-087554) ![Desktop / Cloud-Web](https://img.shields.io/badge/Desktop-Cloud--Web-485569)
 
-Enable this Profile Bundle when a delegated task should run as a fresh, unattended Google Antigravity CLI (`agy`) session in the parent workspace. Each run accepts one self-contained text task, invokes `agy -p <prompt> --output-format stream-json` under DSH's shared `subprocess` owner, and returns the final answer or a safe failure diagnostic.
+## Showcase
+
+**NEED_SCREENSHOT** — see [the capture checklist](./docs/screenshots/README.md). Do not publish existing screenshots until they are reviewed for privacy and format.
+
+## Features
+
+- Uses the installed Google Antigravity CLI (`agy`) and its host-managed authentication.
+- Configurable permission mode, sandboxing, model, and subprocess lifecycle.
+- Child environment is scrubbed before configured values are applied; keep credentials in the host credential store or environment.
 
 ## Installation
 
 ```sh
 dsh plugin add @ai-workspace-lab/dsh-subagent-antigravity
-# or from GitHub
-dsh plugin add github:ai-workspace-lab/dsh-subagent-antigravity
 ```
 
-Prerequisite: install and authenticate the Google Antigravity CLI (`agy`) on the host, or configure `command` / `env` (e.g. `GEMINI_API_KEY`) in the plugin config.
+In DSH Market (`dshmarket`), search for `@ai-workspace-lab/dsh-subagent-antigravity`, review the publisher and compatibility details, then choose **Install** and enable it in the active profile.
 
-## Configuration
-
-| Field | Default | Meaning |
-|---|---|---|
-| `providerName` | `antigravity` | Registry name on `ctx.subagents` |
-| `command` | `agy` | Antigravity CLI executable name or absolute path |
-| `model` | native `agy` settings | Optional model slug passed via `--model` |
-| `env` | `{}` | Explicit environment variables layered over the credential-scrubbed parent environment |
-| `permissionMode` | `auto` | One of `auto`, `accept-edits`, `plan`, or `bypassPermissions` (`--dangerously-skip-permissions`) |
-| `sandbox` | `false` | Pass `--sandbox` for OS-level terminal sandboxing |
-| `extraArgs` | `[]` | Additional CLI flags appended after standard arguments |
-| `disposeGraceMs` | `3000` | Grace in milliseconds between managed subprocess termination tiers |
-
-## Cordis Patch (`cordis.patch.yml`)
+Minimal `cordis.patch.yml` example:
 
 ```yaml
 - insert:
     - id: subagent-antigravity
-      name: '@ai-workspace-lab/dsh-subagent-antigravity'
+      name: "@ai-workspace-lab/dsh-subagent-antigravity"
     - id: tool-subagent-antigravity
-      name: '@deepseek-ai/dsh-tool-subagent'
+      name: "@deepseek-ai/dsh-tool-subagent"
       config:
         provider: antigravity
         toolName: subagent_antigravity
         maxDepth: provider-managed
 ```
 
-## Development
+Keep credentials in the DSH credential service or the host environment. Do not commit secret values.
 
-```sh
-npm install
-npm run check
-```
+## Compatibility
 
-## License
+DSH 0.4.0-rc.1 · XWorkmate v1.2.7 · Node.js >=22 · Desktop and Cloud-Web (subject to host CLI availability).
 
-`MIT AND LicenseRef-MITNC-1.0`
+## License & Compliance
 
-- Primary license: [MIT](LICENSE)
-- Supplemental addendum: [LICENSE-MITNC-1.0](LICENSE-MITNC-1.0) (NO CLAUDE License / `MITNC-1.0`, referencing <https://github.com/the-shop/mitnc>; applies to Shipyard Products original works and modifications only while preserving upstream/third-party notices).
+The package's original works are licensed under Apache-2.0 with the supplemental `LicenseRef-MITNC-1.0` terms. The addendum is source-available and restricts use involving Claude; it is not OSI-approved open-source software. Preserve third-party notices and their separate terms. This project has no Anthropic SDK or required Anthropic model dependency.
+
+## About XWorkmate
+
+XWorkmate is a DeepSeek Harness distribution. This package documents one community plugin and its compatibility; product information is available at [xworktech.com/products/xworkmate](https://xworktech.com/products/xworkmate/).
